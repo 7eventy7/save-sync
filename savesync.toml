@@ -1,0 +1,61 @@
+# =============================================================================
+#  SaveSync configuration
+# =============================================================================
+#
+#  PATH TIPS
+#    - "~" and environment variables ($HOME, %APPDATA%) are expanded.
+#    - Windows paths: use SINGLE quotes so backslashes are taken literally:
+#          'C:\Users\you\Documents\Saves'
+#      or use forward slashes inside normal double quotes:
+#          "C:/Users/you/Documents/Saves"
+#    - Point each path at the folder that holds ONLY the saves. The whole
+#      folder is mirrored, so anything else inside it is copied or deleted too.
+#
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+#  Global settings
+# -----------------------------------------------------------------------------
+
+# Where backups are stored. Each game gets its own subfolder containing one
+# .zip per backup, named by timestamp.
+backup_dir = 'C:\Users\you\Documents\SaveBackups'
+
+# How many backups to keep per game. The oldest are deleted automatically.
+keep_backups = 5
+
+# Filename patterns to skip for every game (wildcards allowed).
+ignore = [
+    "*.tmp",
+    "*.lock",
+    "desktop.ini",
+    ".DS_Store",
+]
+
+
+# -----------------------------------------------------------------------------
+#  Games
+# -----------------------------------------------------------------------------
+#  Add one [[games]] block per game. Each needs a name and at least two paths.
+#  The folder with the most recently modified file wins, and its contents are
+#  mirrored onto the others. If two folders tie, the one listed first wins.
+
+[[games]]
+name = "My Game"
+paths = [
+    'C:\Users\you\AppData\Roaming\LauncherA\MyGame\saves',
+    'C:\Users\you\Games\LauncherB\MyGame\saves',
+]
+# Optional per-game overrides (these replace/extend the global settings):
+# keep_backups = 10
+# ignore = ["*.log"]    # added to the global ignore list
+
+
+[[games]]
+name = "Another Game"
+paths = [
+    "~/.local/share/AnotherGame",
+    "~/Games/Heroic/AnotherGame/saves",
+    "~/Games/Lutris/AnotherGame/saves",
+]
